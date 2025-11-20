@@ -18,6 +18,10 @@ connectDB();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
+app.get("/", (req, res) => {
+  res.send("Backend is running...");
+});
+
 // routes
 app.use("/api/v1/products", productRoute);
 app.use("/api/v1/auth", authRoute);
